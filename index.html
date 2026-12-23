@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Simatech — a clean, fast barbershop management and live queue system." />
+  <title>Simatech — Barbershop Queue</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">✂</div>
+      <div>
+        <h1>Simatech</h1>
+        <p>Barbershop management &amp; live queue</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span id="todayLabel" class="today"></span>
+      <button id="resetDayBtn" class="btn btn-ghost" type="button">Reset day</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Stats -->
+    <section class="stats" aria-label="Today at a glance">
+      <article class="stat-card">
+        <span class="stat-label">Waiting</span>
+        <strong id="statWaiting" class="stat-value">0</strong>
+        <span class="stat-note">customers in queue</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">In service</span>
+        <strong id="statInService" class="stat-value">0</strong>
+        <span class="stat-note">chairs occupied now</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Served today</span>
+        <strong id="statServed" class="stat-value">0</strong>
+        <span class="stat-note">completed visits</span>
+      </article>
+      <article class="stat-card stat-card--accent">
+        <span class="stat-label">Revenue today</span>
+        <strong id="statRevenue" class="stat-value">$0</strong>
+        <span class="stat-note">from completed services</span>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <!-- Registration -->
+      <section class="panel" aria-labelledby="registerTitle">
+        <h2 id="registerTitle">Register customer</h2>
+        <p class="panel-sub">Add a walk-in to a barber's queue in seconds.</p>
+
+        <form id="registerForm" novalidate>
+          <label class="field">
+            <span>Customer name <em>*</em></span>
+            <input id="customerName" type="text" placeholder="e.g. Mohamed Ali" autocomplete="name" required />
+          </label>
+
+          <label class="field">
+            <span>Phone <small>(optional)</small></span>
+            <input id="customerPhone" type="tel" placeholder="e.g. +252 63 000 0000" autocomplete="tel" />
+          </label>
+
+          <fieldset class="field">
+            <legend>Choose barber <em>*</em></legend>
+            <div id="barberOptions" class="option-grid" role="radiogroup" aria-label="Barbers"></div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Choose service <em>*</em></legend>
+            <div id="serviceOptions" class="option-grid option-grid--services" role="radiogroup" aria-label="Services"></div>
+          </fieldset>
+
+          <div id="estimateBox" class="estimate" aria-live="polite"></div>
+          <p id="formError" class="form-error" role="alert" hidden></p>
+
+          <button class="btn btn-primary btn-block" type="submit">Join queue →</button>
+        </form>
+      </section>
+
+      <!-- Live queue -->
+      <section class="panel panel--queue" aria-labelledby="queueTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="queueTitle">Live queue</h2>
+            <p class="panel-sub">By barber, in order. Start the next customer, then mark them done.</p>
+          </div>
+          <span id="queueSummary" class="pill"></span>
+        </div>
+        <div id="queueBoard" class="queue-board"></div>
+      </section>
+    </div>
+
+    <!-- Served today -->
+    <section class="panel" aria-labelledby="servedTitle">
+      <div class="panel-head">
+        <div>
+          <h2 id="servedTitle">Served today</h2>
+          <p class="panel-sub">Completed visits, most recent first.</p>
+        </div>
+      </div>
+      <div id="servedList" class="served-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Simatech · Built by Abdifatax Omer Aden · Hargeisa</p>
+    <p class="footer-note">Data is saved in this browser (localStorage) — no account or server needed.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
